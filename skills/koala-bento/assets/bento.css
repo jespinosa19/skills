@@ -1,4 +1,4 @@
-/* product-bento: edge fades and noise. No framework, no colors.
+/* koala-bento: edge fades and noise. No framework, no colors.
    data-fade="b" | "r" | "br" goes on the stage (the clipping box), not on the piece,
    so the fade stays put whatever the piece's size. Band depth: --bento-fade-b / --bento-fade-r. */
 

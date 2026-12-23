@@ -23,7 +23,7 @@ Add `-g` to install for your user instead of the current project.
 | Skill | What it does |
 | --- | --- |
 | [koala-poc-canvas](skills/koala-poc-canvas/SKILL.md) | Explore design options as live variants side by side on a local canvas, and take the decision with the owner. Needs the [`koala-poc-canvas`](https://github.com/jespinosa19/koala-poc-canvas) CLI. |
-| [product-bento](skills/product-bento/SKILL.md) | Build a bento that sells a product with its real pages and components: what to show, where to crop, when to fade, live or still. Includes a screenshot script and a checker (Node 22+ and Chrome). |
+| [koala-bento](skills/koala-bento/SKILL.md) | Build a bento that sells a product with its real pages and components: what to show, where to crop, when to fade, live or still. Includes a screenshot script and a checker (Node 22+ and Chrome). |
 
 ## Writing a skill
 

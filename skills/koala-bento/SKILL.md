@@ -1,9 +1,9 @@
 ---
-name: product-bento
+name: koala-bento
 description: "Build a bento grid that sells a product with its real UI: takes pages, screens and components and frames each one in a cell, whole or cropped with a fade, live or still. Use when asked for a bento, a feature grid, a product showcase or 'show the product on the landing', when turning screenshots, app pages or components into marketing cells, or when an existing bento looks generic, cramped, cut off or empty. Not for dashboards or card grids inside an app."
 ---
 
-# Product Bento
+# Koala Bento
 
 The product is the illustration. Every cell shows one real piece of it, framed so a visitor gets the point in a second. The work is choosing what to show and where to cut it; the grid is the easy part.
 

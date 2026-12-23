@@ -48,7 +48,7 @@ export async function launch() {
 }
 
 async function start() {
-  const profile = mkdtempSync(join(tmpdir(), "product-bento-"))
+  const profile = mkdtempSync(join(tmpdir(), "koala-bento-"))
   const flags = ["--headless=new", "--remote-debugging-port=0", "--hide-scrollbars", "--no-first-run", "--force-color-profile=srgb", `--user-data-dir=${profile}`]
   if (process.getuid?.() === 0) flags.push("--no-sandbox")
   const chrome = spawn(findChrome(), [...flags, "about:blank"], { stdio: "ignore" })

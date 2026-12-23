@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: app-pages
+expected_outcome: |
+  Real screens of the app, cropped to a focal point and legible, sharp at 2x, varied framing, not four full screenshots shrunk into boxes.

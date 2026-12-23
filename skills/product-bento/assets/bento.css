@@ -1,0 +1,46 @@
+/* product-bento: edge fades and noise. No framework, no colors.
+   data-fade="b" | "r" | "br" goes on the stage (the clipping box), not on the piece,
+   so the fade stays put whatever the piece's size. Band depth: --bento-fade-b / --bento-fade-r. */
+
+[data-fade] {
+  --bento-fade-b: 35%;
+  --bento-fade-r: 35%;
+  /* Smoothstep ramp: flat at both ends, so no line shows where the fade starts or dies. */
+  --_b: linear-gradient(
+    to bottom,
+    #000 calc(100% - var(--bento-fade-b)),
+    rgb(0 0 0 / 0.84) calc(100% - var(--bento-fade-b) * 0.75),
+    rgb(0 0 0 / 0.5) calc(100% - var(--bento-fade-b) * 0.5),
+    rgb(0 0 0 / 0.16) calc(100% - var(--bento-fade-b) * 0.25),
+    transparent
+  );
+  --_r: linear-gradient(
+    to right,
+    #000 calc(100% - var(--bento-fade-r)),
+    rgb(0 0 0 / 0.84) calc(100% - var(--bento-fade-r) * 0.75),
+    rgb(0 0 0 / 0.5) calc(100% - var(--bento-fade-r) * 0.5),
+    rgb(0 0 0 / 0.16) calc(100% - var(--bento-fade-r) * 0.25),
+    transparent
+  );
+}
+[data-fade="b"] { -webkit-mask-image: var(--_b); mask-image: var(--_b); }
+[data-fade="r"] { -webkit-mask-image: var(--_r); mask-image: var(--_r); }
+[data-fade="br"] {
+  --bento-fade-r: 45%;
+  -webkit-mask-image: var(--_b), var(--_r);
+  -webkit-mask-composite: source-in;
+  mask-image: var(--_b), var(--_r);
+  mask-composite: intersect;
+}
+
+/* Only over a wide soft gradient that shows bands. Never over product UI. */
+.bento-noise { position: relative; isolation: isolate; }
+.bento-noise::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: var(--bento-noise, 0.04);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}

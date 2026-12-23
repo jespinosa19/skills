@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: live-components
+expected_outcome: |
+  Real Koala components at natural size, every visible control works, one clear lead cell, fades only where the piece goes on.
